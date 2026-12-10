@@ -1,89 +1,75 @@
-import Link from "next/link";
+"use client";
+
+import { useRef, useState, type FormEvent } from "react";
+import styles from "./landing.module.css";
 
 export default function Home() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const data = new FormData(event.currentTarget);
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: String(data.get("firstName") || "").trim(),
+          lastName: String(data.get("lastName") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          phone: "",
+        }),
+      });
+      if (!response.ok) throw new Error("Sign-up failed");
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
-    <>
-      {/* Section 1: Hero - WORK WIFE on orange */}
-      <section className="flex min-h-screen items-center justify-center bg-ww-orange px-6">
-        <h1 className="font-display text-center text-[12vw] leading-[0.9] text-white md:text-[10vw]">
-          WORK WIFE
-        </h1>
+    <div className={styles.landing}>
+      <section className={styles.hero} aria-labelledby="work-wife-title">
+        <h1 id="work-wife-title" className={styles.wordmark}><span>WORK</span><span>WIFE</span></h1>
+        <p className={styles.tagline}>IF YOU HAVE 99 PROBLEMS, WORK IS PROBABLY ONE</p>
       </section>
-
-      {/* Section 2: Tagline on blue */}
-      <section className="flex min-h-screen items-center justify-center bg-ww-blue px-6">
-        <div className="font-display text-center text-[9.6vw] leading-[0.9] text-white md:text-[8vw]">
-          <h2>YOUR FAVORITE</h2>
-          <p className="text-[5.8vw] md:text-[4.5vw]">(DESPERATELY NEEDED)</p>
-          <h2>WORK ADVICE PODCAST</h2>
-        </div>
-      </section>
-
-      {/* Section 3: Topics conveyor belt on white */}
-      <section className="relative h-screen overflow-hidden bg-white">
-        {/* Top & bottom fade masks */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-white to-transparent" />
-
-        <div className="absolute inset-x-0 top-0 flex justify-center">
-          <div className="animate-conveyor-down flex flex-col items-center gap-2 text-center md:gap-3">
-            {/* Repeat list 6× so content always fills the viewport */}
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="flex flex-col items-center gap-2 md:gap-3">
-                {[
-                  "BAD BOSS?",
-                  "NEGOTIATING A RAISE?",
-                  "INTERVIEW STAGE FRIGHT?",
-                  "ANNOYING CO-WORKER?",
-                  "SEARCHING FOR LIFE'S MEANING?",
-                  "HIRING YOUR FIRST TEAM?",
-                  "NAVIGATING OFFICE BEEF?",
-                  "GOSSIPY COWORKERS?",
-                  "BATTLING BURNOUT?",
-                  "DEBATING EMAIL ETIQUETTE?",
-                ].map((topic) => (
-                  <p
-                    key={`${i}-${topic}`}
-                    className="font-display text-lg text-ww-orange md:text-[2.5vw]"
-                  >
-                    {topic}
-                  </p>
-                ))}
-              </div>
-            ))}
+      <footer className={styles.footer}>
+        <a href="mailto:advice@workwifepod.com">CONTACT US</a>
+        <span className={styles.comingSoon}>COMING SOON</span>
+        <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()}>SIGN UP FOR EARLY ACCESS</button>
+      </footer>
+      <dialog ref={dialog} className={styles.dialog} aria-labelledby="signup-title"
+        onClose={() => trigger.current?.focus()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.current?.close();
+          }
+        }}>
+        <button type="button" className={styles.close} aria-label="Close signup" onClick={() => dialog.current?.close()}>×</button>
+        {status === "success" ? (
+          <div role="status">
+            <h2 id="signup-title">YOU&apos;RE ON THE LIST!</h2>
+            <p>We&apos;ll be in touch when Work Wife launches.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Section 4: CTA on blue */}
-      <section className="flex min-h-screen items-center justify-center bg-ww-blue px-6">
-        <Link href="/submissions" className="group">
-          <h2 className="font-display text-center text-[9.6vw] leading-[0.9] text-white transition-transform group-hover:scale-105 md:text-[8vw]">
-            SEND US YOUR QUESTIONS!
-          </h2>
-        </Link>
-      </section>
-
-      {/* Section 5: Closing statement on white */}
-      <section className="flex min-h-screen items-center justify-center bg-white px-6">
-        <h2 className="font-display max-w-5xl text-center text-4xl leading-[0.95] text-ww-orange md:text-6xl lg:text-[7rem]">
-          IF YOU HAVE 99 PROBLEMS, WORK IS PROBABLY ONE
-        </h2>
-      </section>
-
-      {/* Section 6: Coming Soon banner */}
-      <section className="flex items-center justify-center bg-ww-blue px-6 py-8 md:py-10">
-        <h2 className="font-display text-lg italic text-white md:text-[2.5vw]">
-          COMING SOON!
-          {" "}
-          <Link
-            href="/coming-soon"
-            className="underline decoration-1 underline-offset-4 hover:opacity-80"
-          >
-            SIGN UP TO BE NOTIFIED
-          </Link>
-        </h2>
-      </section>
-    </>
+        ) : (
+          <form onSubmit={submit}>
+            <h2 id="signup-title">GET EARLY ACCESS</h2>
+            <p>Be the first to know when Work Wife launches.</p>
+            <div className={styles.names}>
+              <label>First name<input name="firstName" autoComplete="given-name" required maxLength={100} /></label>
+              <label>Last name<input name="lastName" autoComplete="family-name" required maxLength={100} /></label>
+            </div>
+            <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+            <button className={styles.submit} type="submit" disabled={status === "sending"}>{status === "sending" ? "SIGNING UP…" : "SIGN UP"}</button>
+            {status === "error" && <p role="alert">Something went wrong. Please try again.</p>}
+          </form>
+        )}
+      </dialog>
+    </div>
   );
 }

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Bowlby_One_SC } from "next/font/google";
+import { Bowlby_One_SC, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,10 +20,12 @@ const bowlby = Bowlby_One_SC({
   subsets: ["latin"],
 });
 
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
+
 export const metadata: Metadata = {
-  title: "Work Wife Pod",
+  title: "Work Wife | Coming Soon",
   description:
-    "Your favorite (desperately needed) work advice podcast. Hosted by Emily & friends — actually qualified experts on career & the workplace.",
+    "If you have 99 problems, work is probably one. Sign up for early access to Work Wife.",
 };
 
 export default function RootLayout({
@@ -35,11 +36,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bowlby.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${bowlby.variable} ${hanken.variable} antialiased`}
       >
-        <Navbar />
         <main>{children}</main>
-        <Footer />
       </body>
     </html>
   );
