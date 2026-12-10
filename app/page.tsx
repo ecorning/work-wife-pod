@@ -57,6 +57,18 @@ const palettes = [
     "background": "#e65615",
     "ink": "#ffffff",
     "accent": "#e65615"
+  },
+  {
+    "name": "Mint and hot pink",
+    "background": "#c8f5dc",
+    "ink": "#cc007a",
+    "accent": "#cc007a"
+  },
+  {
+    "name": "Sky blue and navy",
+    "background": "#87c9f5",
+    "ink": "#06164f",
+    "accent": "#06164f"
   }
 ];
 
