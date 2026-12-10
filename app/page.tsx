@@ -45,10 +45,10 @@ export default function Home() {
       </div>
       <section className={styles.secondPage} aria-labelledby="work-wife-tagline">
         <h2 id="work-wife-tagline" className={styles.statement}>
-          <span>IF YOU HAVE 99</span>
-          <span>PROBLEMS,</span>
-          <span>WORK IS</span>
-          <span>PROBABLY ONE</span>
+          <span>If you have 99</span>
+          <span>problems,</span>
+          <span>work is</span>
+          <span>probably one</span>
         </h2>
         <nav className={styles.socials} aria-label="Follow Work Wife">
           <a href="https://instagram.com/work.wife.pod" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"
