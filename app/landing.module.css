@@ -38,7 +38,7 @@
   text-align: center;
   padding: 0 5.4% 5.3vh;
   margin-top: 9vh;
-  font-size: clamp(11px, 1.389vw, 22.22px);
+  font-size: clamp(11px, 1.111vw, 17.78px);
   font-weight: 700;
 }
 .footer a, .footer button {
