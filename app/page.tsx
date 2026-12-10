@@ -57,12 +57,6 @@ const palettes = [
     "background": "#e65615",
     "ink": "#ffffff",
     "accent": "#e65615"
-  },
-  {
-    "name": "Sky blue",
-    "background": "#6abff6",
-    "ink": "#20124d",
-    "accent": "#20124d"
   }
 ];
 
