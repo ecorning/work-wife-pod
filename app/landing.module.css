@@ -97,8 +97,8 @@
 
 .secondPage {
   min-height: 100svh;
-  background: #fff;
-  color: #122cb0;
+  background: #122cb0;
+  color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -110,7 +110,7 @@
   margin: 0;
   font-family: var(--font-bowlby), sans-serif;
   font-weight: 400;
-  font-size: min(10vw, 17.78vh);
+  font-size: min(8vw, 14.224vh);
   line-height: 1.21;
   text-align: center;
 }
@@ -125,16 +125,16 @@
   padding: 3px;
   border: 0;
   background: transparent;
-  color: rgb(18 44 176 / .35);
+  color: rgb(255 255 255 / .35);
   cursor: pointer;
   transition: color .15s;
 }
 .socials svg { width: 16px; height: 16px; }
 .socials a:hover, .socials button:hover,
-.socials a:focus-visible, .socials button:focus-visible { color: #122cb0; }
+.socials a:focus-visible, .socials button:focus-visible { color: #fff; }
 @media (max-width: 600px) {
   .secondPage { padding: 20vh 16px 24px; }
-  .statement { font-size: 10.5vw; line-height: 1.35; margin: auto 0; }
+  .statement { font-size: 8.4vw; line-height: 1.35; margin: auto 0; }
   .socials { margin-top: auto; padding-top: 12vh; }
 }
 
