@@ -243,3 +243,22 @@
 @media (prefers-reduced-motion: reduce) {
   .landing, .secondPage, .dialog, .problemsPage, .socials a, .socials button { transition: none; }
 }
+
+/* A small invitation to interact with the two headlines. */
+.wordmark, .statement {
+  transition: transform 220ms ease;
+  transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover, .statement:hover {
+    transform: translateY(-3px) scale(1.012);
+  }
+  .wordmark:active, .statement:active {
+    transform: translateY(0) scale(.995);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .statement { transition: none; }
+  .wordmark:hover, .statement:hover,
+  .wordmark:active, .statement:active { transform: none; }
+}
