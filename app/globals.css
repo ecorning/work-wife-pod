@@ -40,3 +40,12 @@ body {
 .animate-conveyor-down {
   animation: conveyor-up 60s linear infinite;
 }
+
+/* Keep the arrow cursor across the landing page and signup dialog. */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  cursor: default !important;
+}
