@@ -14,7 +14,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 9vh 20px 0;
+  padding: 24vh 20px 0;
 }
 .wordmark {
   font-family: var(--font-bowlby), sans-serif;
@@ -26,7 +26,7 @@
 }
 .wordmark span { display: block; }
 .tagline {
-  margin: 2.7vh 0 0;
+  margin: 1.9vh 0 0;
   font-size: clamp(10px, 1.458vw, 23.33px);
   font-weight: 400;
   text-align: center;
@@ -36,7 +36,7 @@
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
   text-align: center;
-  padding: 0 5.4% 6.7vh;
+  padding: 0 5.4% 5.3vh;
   margin-top: 9vh;
   font-size: clamp(11px, 1.389vw, 22.22px);
   font-weight: 700;
