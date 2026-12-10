@@ -87,7 +87,13 @@ export default function Home() {
     const now = Date.now();
     if (now - lastColorChange.current < 300) return;
     lastColorChange.current = now;
-    setPaletteIndex(current => (current + 1 + Math.floor(Math.random() * (palettes.length - 1))) % palettes.length);
+    setPaletteIndex(current => {
+      const currentIsWhite = palettes[current].ink === "#ffffff";
+      const candidates = palettes
+        .map((entry, index) => ({ entry, index }))
+        .filter(({ entry }) => (entry.ink === "#ffffff") !== currentIsWhite);
+      return candidates[Math.floor(Math.random() * candidates.length)].index;
+    });
   }
   const [paused, setPaused] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -127,7 +133,6 @@ export default function Home() {
         changeColors();
       }}>
       <div className={styles.firstPage}>
-        <button className={styles.colorHint} type="button" onClick={changeColors} aria-label="Change color scheme">CLICK TO CHANGE COLORS</button>
       <section className={styles.hero} aria-labelledby="work-wife-title">
         <h1 id="work-wife-title" className={styles.wordmark}><span>WORK</span><span>WIFE</span></h1>
       </section>
