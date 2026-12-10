@@ -3,7 +3,21 @@
 import { useRef, useState, type FormEvent } from "react";
 import styles from "./landing.module.css";
 
+const problems = [
+  "BAD BOSS?",
+  "NEGOTIATING A RAISE?",
+  "INTERVIEW STAGE FRIGHT?",
+  "ANNOYING CO-WORKER?",
+  "SEARCHING FOR LIFE'S MEANING?",
+  "HIRING YOUR FIRST TEAM?",
+  "NAVIGATING OFFICE BEEF?",
+  "GOSSIPY COWORKERS?",
+  "BATTLING BURNOUT?",
+  "DEBATING EMAIL ETIQUETTE?"
+];
+
 export default function Home() {
+  const [paused, setPaused] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -43,6 +57,18 @@ export default function Home() {
         <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()}>SIGN UP FOR EARLY ACCESS</button>
       </footer>
       </div>
+      <section className={styles.problemsPage} aria-label="Work problems">
+        <div className={styles.problemWindow}>
+          <div className={styles.problemTrack} style={{ animationPlayState: paused ? "paused" : "running" }}>
+            {Array.from({ length: 6 }, (_, copy) => (
+              <div className={styles.problemGroup} key={copy} aria-hidden={copy > 0 ? true : undefined}>
+                {problems.map(problem => <p key={problem}>{problem}</p>)}
+              </div>
+            ))}
+          </div>
+        </div>
+        <button type="button" className={styles.motionToggle} onClick={() => setPaused(!paused)} aria-label={paused ? "Resume scrolling problems" : "Pause scrolling problems"}>{paused ? "PLAY" : "PAUSE"}</button>
+      </section>
       <section className={styles.secondPage} aria-labelledby="work-wife-tagline">
         <h2 id="work-wife-tagline" className={styles.statement}>
           <span>If you have 99</span>

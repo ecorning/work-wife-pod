@@ -137,3 +137,63 @@
   .statement { font-size: 10.5vw; line-height: 1.35; margin: auto 0; }
   .socials { margin-top: auto; padding-top: 12vh; }
 }
+
+.problemsPage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+  color: #122cb0;
+}
+.problemWindow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+}
+.problemTrack {
+  display: flex;
+  flex-direction: column;
+  animation: problemsScroll 60s linear infinite;
+}
+.problemGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 12px;
+}
+.problemGroup p {
+  margin: 0;
+  font-family: var(--font-bowlby), sans-serif;
+  font-size: clamp(18px, 2.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+.motionToggle {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  border: 0;
+  padding: 12px;
+  color: rgb(18 44 176 / .5);
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+@keyframes problemsScroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@media (max-width: 600px) {
+  .problemGroup { gap: 16px; padding: 0 16px 16px; }
+  .problemGroup p { font-size: clamp(16px, 4.2vw, 25px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .problemTrack { animation: none; }
+  .problemWindow { overflow-y: auto; }
+  .problemGroup[aria-hidden="true"], .motionToggle { display: none; }
+  .problemGroup { padding-top: 16vh; padding-bottom: 16vh; }
+}
