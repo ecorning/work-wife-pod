@@ -67,7 +67,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <button type="button" className={styles.motionToggle} onClick={() => setPaused(!paused)} aria-label={paused ? "Resume scrolling problems" : "Pause scrolling problems"}>{paused ? "PLAY" : "PAUSE"}</button>
+        <button type="button" className={styles.motionToggle} onClick={() => setPaused(!paused)} aria-label={paused ? "Resume scrolling problems" : "Pause scrolling problems"}><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="currentColor">{paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h4v14H7zm6 0h4v14h-4z" />}</svg></button>
       </section>
       <section className={styles.secondPage} aria-labelledby="work-wife-tagline">
         <h2 id="work-wife-tagline" className={styles.statement}>
