@@ -202,3 +202,44 @@
 }
 
 .motionToggle:hover, .motionToggle:focus-visible { color: #122cb0; }
+
+/* V3 interactive palette, shared across all three sections. */
+.landing, .secondPage, .dialog {
+  background: var(--palette-bg, #122cb0);
+  color: var(--palette-ink, #fff);
+  transition: background-color .25s ease, color .25s ease;
+}
+.firstPage { position: relative; }
+.problemsPage { color: var(--palette-accent, #122cb0); transition: color .25s ease; }
+.socials a, .socials button {
+  color: var(--palette-ink, #fff);
+  opacity: .35;
+  transition: color .25s ease, opacity .15s ease;
+}
+.socials a:hover, .socials button:hover,
+.socials a:focus-visible, .socials button:focus-visible {
+  color: var(--palette-ink, #fff);
+  opacity: 1;
+}
+.motionToggle { color: var(--palette-accent, #122cb0); opacity: .35; }
+.motionToggle:hover, .motionToggle:focus-visible { color: var(--palette-accent, #122cb0); opacity: 1; }
+.dialog, .dialog input { border-color: var(--palette-ink, #fff); }
+.dialog input, .close { color: var(--palette-ink, #fff); }
+.submit { background: var(--palette-ink, #fff); color: var(--palette-bg, #122cb0); }
+.colorHint {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: .5;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+.colorHint:hover, .colorHint:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .landing, .secondPage, .dialog, .problemsPage, .socials a, .socials button { transition: none; }
+}

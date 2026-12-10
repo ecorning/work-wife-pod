@@ -1,7 +1,70 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import styles from "./landing.module.css";
+
+const palettes = [
+  {
+    "name": "Signature blue",
+    "background": "#122cb0",
+    "ink": "#ffffff",
+    "accent": "#122cb0"
+  },
+  {
+    "name": "Plum",
+    "background": "#4c1130",
+    "ink": "#ffffff",
+    "accent": "#4c1130"
+  },
+  {
+    "name": "Yellow",
+    "background": "#ffd83d",
+    "ink": "#20124d",
+    "accent": "#20124d"
+  },
+  {
+    "name": "Green",
+    "background": "#498f2b",
+    "ink": "#ffffff",
+    "accent": "#498f2b"
+  },
+  {
+    "name": "Deep purple",
+    "background": "#20124d",
+    "ink": "#ffffff",
+    "accent": "#20124d"
+  },
+  {
+    "name": "Deep teal",
+    "background": "#133c4e",
+    "ink": "#ffffff",
+    "accent": "#133c4e"
+  },
+  {
+    "name": "Lavender",
+    "background": "#d9d2e9",
+    "ink": "#20124d",
+    "accent": "#20124d"
+  },
+  {
+    "name": "Red",
+    "background": "#cb1c1c",
+    "ink": "#ffffff",
+    "accent": "#cb1c1c"
+  },
+  {
+    "name": "Orange",
+    "background": "#e65615",
+    "ink": "#ffffff",
+    "accent": "#e65615"
+  },
+  {
+    "name": "Sky blue",
+    "background": "#6abff6",
+    "ink": "#20124d",
+    "accent": "#20124d"
+  }
+];
 
 const problems = [
   "BAD BOSS?",
@@ -17,6 +80,15 @@ const problems = [
 ];
 
 export default function Home() {
+  const [paletteIndex, setPaletteIndex] = useState(0);
+  const lastColorChange = useRef(0);
+  const palette = palettes[paletteIndex];
+  function changeColors() {
+    const now = Date.now();
+    if (now - lastColorChange.current < 300) return;
+    lastColorChange.current = now;
+    setPaletteIndex(current => (current + 1 + Math.floor(Math.random() * (palettes.length - 1))) % palettes.length);
+  }
   const [paused, setPaused] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -46,8 +118,16 @@ export default function Home() {
   }
 
   return (
-    <div className={styles.landing}>
+    <div className={styles.landing}
+      data-palette={palette.name}
+      style={{ "--palette-bg": palette.background, "--palette-ink": palette.ink, "--palette-accent": palette.accent } as CSSProperties}
+      onClick={event => {
+        const target = event.target as HTMLElement;
+        if (target.closest("a, button, input, textarea, select, label, dialog") || window.getSelection()?.toString()) return;
+        changeColors();
+      }}>
       <div className={styles.firstPage}>
+        <button className={styles.colorHint} type="button" onClick={changeColors} aria-label="Change color scheme">CLICK TO CHANGE COLORS</button>
       <section className={styles.hero} aria-labelledby="work-wife-title">
         <h1 id="work-wife-title" className={styles.wordmark}><span>WORK</span><span>WIFE</span></h1>
       </section>
